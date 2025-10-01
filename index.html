@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>エーテルガルド大公国 公式ウェブサイト</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* カスタムフォントと基本設定 */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Noto+Serif+JP:wght@400;700&display=swap');
+        :root {
+            --color-primary: #0a3a7f; /* ロイヤルブルー */
+            --color-secondary: #fcd34d; /* ゴールド */
+            --color-accent: #10b981; /* アクセントグリーン */
+        }
+        body {
+            font-family: 'Inter', 'Noto Serif JP', sans-serif;
+            background-color: #f7f9fb;
+            color: #333;
+        }
+        .text-primary { color: var(--color-primary); }
+        .bg-primary { background-color: var(--color-primary); }
+        .text-secondary { color: var(--color-secondary); }
+        .border-secondary { border-color: var(--color-secondary); }
+        .shadow-royal {
+            box-shadow: 0 10px 15px -3px rgba(10, 58, 127, 0.1), 
+                        0 4px 6px -2px rgba(10, 58, 127, 0.05);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- ヘッダー (ナビゲーションバー) -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- ロゴと国名 -->
+                <a href="#" class="flex items-center space-x-3">
+                    <!-- 王冠のSVGアイコン -->
+                    <svg class="w-8 h-8 text-secondary" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2L9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2z"/>
+                    </svg>
+                    <span class="text-2xl font-bold text-primary tracking-widest">Aethelgard</span>
+                </a>
+                
+                <!-- デスクトップ用ナビゲーション -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#about" class="text-gray-600 hover:text-primary transition duration-150 font-medium">国について</a>
+                    <a href="#address" class="text-gray-600 hover:text-primary transition duration-150 font-medium">国王の御言葉</a>
+                    <a href="#news" class="text-gray-600 hover:text-primary transition duration-150 font-medium">国政ニュース</a>
+                    <a href="#contact" class="text-gray-600 hover:text-primary transition duration-150 font-medium">お問い合わせ</a>
+                </nav>
+
+                <!-- モバイルメニューボタン -->
+                <button id="mobile-menu-button" class="md:hidden p-2 rounded-md text-primary hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary">
+                    <!-- メニューアイコン -->
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- モバイルメニュー (非表示状態) -->
+        <div id="mobile-menu" class="hidden md:hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-primary bg-gray-50">国について</a>
+                <a href="#address" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">国王の御言葉</a>
+                <a href="#news" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">国政ニュース</a>
+                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">お問い合わせ</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ヒーローセクション -->
+        <section id="hero" class="relative bg-primary text-white pt-16 md:pt-24 pb-16 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+                <p class="text-lg font-semibold text-secondary uppercase tracking-wider mb-2">Grand Duchy of Aethelgard</p>
+                <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold leading-tight mb-4 font-serif">
+                    忠誠と繁栄
+                </h1>
+                <p class="mt-3 max-w-2xl mx-auto text-xl text-indigo-100">
+                    豊かな自然と、国民の温かい心に支えられたエーテルガルド大公国へようこそ。
+                </p>
+                <div class="mt-8 flex justify-center space-x-4">
+                    <a href="#address" class="px-6 py-3 border border-transparent text-base font-medium rounded-full text-primary bg-secondary hover:bg-yellow-300 transition duration-300 shadow-lg">国王からのメッセージ</a>
+                    <a href="#news" class="px-6 py-3 border border-secondary text-base font-medium rounded-full text-secondary hover:bg-white hover:text-primary transition duration-300">最新情報を見る</a>
+                </div>
+            </div>
+            <!-- 背景のパターン -->
+            <div class="absolute inset-0 opacity-10">
+                <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <pattern id="pattern-aethelgard" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+                        <rect x="0" y="0" width="1" height="1" fill="white" opacity="0.1"/>
+                    </pattern>
+                    <rect width="100%" height="100%" fill="url(#pattern-aethelgard)"/>
+                </svg>
+            </div>
+        </section>
+
+        <!-- 国王の御言葉セクション -->
+        <section id="address" class="py-16 md:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="lg:grid lg:grid-cols-3 lg:gap-12 items-center">
+                    <!-- 国王の画像 -->
+                    <div class="lg:col-span-1 mb-8 lg:mb-0">
+                        <!-- プレースホルダー画像 (国王の肖像画のイメージ) -->
+                        <img src="https://placehold.co/400x400/0a3a7f/fcd34d?text=King+Leon+V" 
+                             alt="国王レオン五世の肖像" 
+                             class="rounded-xl shadow-royal w-full object-cover aspect-square border-4 border-secondary/50">
+                    </div>
+                    
+                    <!-- メッセージ本文 -->
+                    <div class="lg:col-span-2">
+                        <h2 class="text-4xl font-extrabold text-primary mb-6 border-b-2 border-secondary pb-2">国王 レオン五世より</h2>
+                        
+                        <p class="text-lg text-gray-700 leading-relaxed mb-6 italic">
+                            国民の皆様、そして世界中の友人の皆様。エーテルガードへようこそ！
+                        </p>
+                        <p class="text-lg text-gray-800 leading-relaxed mb-6">
+                            私は国王レオン五世です。我が小国エーテルガードは、古代からの歴史と、四季折々の豊かな自然、そして何よりも国民の皆様の温かい心によって支えられています。
+                        </p>
+                        <p class="text-lg text-gray-800 leading-relaxed mb-8">
+                            このデジタルな窓を通して、私たちの歴史、文化、そして未来への希望を感じていただければ幸いです。私たちは、平和と相互理解を基盤として、国際社会の一員としての役割を果たしてまいります。
+                        </p>
+                        <p class="text-xl font-semibold text-primary text-right">
+                            <span class="border-b border-primary">レオン五世</span>
+                        </p>
+                        <p class="text-sm text-gray-500 text-right">
+                            エーテルガード大公国 国王
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 国政ニュースセクション -->
+        <section id="news" class="py-16 md:py-24 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-extrabold text-center text-primary mb-12">国政ニュース & 公式発表</h2>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- ニュースカード 1 -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300">
+                        <p class="text-sm font-semibold text-secondary mb-2">2025年10月1日</p>
+                        <h3 class="text-xl font-bold text-primary mb-3">新しい国立公園「星の湖」開園</h3>
+                        <p class="text-gray-600">国王陛下のご署名により、北部の「星の湖」一帯が国立公園に指定され、本日開園いたしました。豊かな生態系と景観を保護しつつ、観光客を受け入れます。</p>
+                        <a href="#" class="mt-4 inline-block text-accent hover:text-primary transition duration-150 font-medium text-sm">詳細を見る &rarr;</a>
+                    </div>
+
+                    <!-- ニュースカード 2 -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300">
+                        <p class="text-sm font-semibold text-secondary mb-2">2025年9月20日</p>
+                        <h3 class="text-xl font-bold text-primary mb-3">隣国との「平和と貿易の協定」締結</h3>
+                        <p class="text-gray-600">隣国フロストランド王国との間で、経済協力と国境の安定を目的とした新たな協定が締結されました。両国の繁栄に寄与することが期待されます。</p>
+                        <a href="#" class="mt-4 inline-block text-accent hover:text-primary transition duration-150 font-medium text-sm">詳細を見る &rarr;</a>
+                    </div>
+                    
+                    <!-- ニュースカード 3 -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition duration-300">
+                        <p class="text-sm font-semibold text-secondary mb-2">2025年9月5日</p>
+                        <h3 class="text-xl font-bold text-primary mb-3">国民栄誉賞の受章者が決定</h3>
+                        <p class="text-gray-600">本年の国民栄誉賞は、長年にわたり教育分野に貢献された故エレナ・クロフォード氏に授与されることが決定しました。授賞式は来月開催予定です。</p>
+                        <a href="#" class="mt-4 inline-block text-accent hover:text-primary transition duration-150 font-medium text-sm">詳細を見る &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 国について (ファクト) セクション -->
+        <section id="about" class="py-16 md:py-24 bg-white">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-4xl font-extrabold text-primary mb-12">エーテルガードの概要</h2>
+                
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                    
+                    <div class="p-4 rounded-xl border border-primary/20 bg-primary/5">
+                        <p class="text-4xl font-extrabold text-secondary">85万</p>
+                        <p class="text-sm text-primary mt-1">総人口</p>
+                    </div>
+
+                    <div class="p-4 rounded-xl border border-primary/20 bg-primary/5">
+                        <p class="text-4xl font-extrabold text-secondary">クリスタル</p>
+                        <p class="text-sm text-primary mt-1">主要輸出品</p>
+                    </div>
+
+                    <div class="p-4 rounded-xl border border-primary/20 bg-primary/5">
+                        <p class="text-4xl font-extrabold text-secondary">ルミナ</p>
+                        <p class="text-sm text-primary mt-1">首都</p>
+                    </div>
+
+                    <div class="p-4 rounded-xl border border-primary/20 bg-primary/5">
+                        <p class="text-base font-semibold text-primary mt-2">忠誠と繁栄</p>
+                        <p class="text-sm text-primary mt-1">国のモットー</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- お問い合わせセクション -->
+        <section id="contact" class="py-16 bg-gray-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-3xl font-extrabold text-primary mb-4">お問い合わせ</h2>
+                <p class="text-lg text-gray-700 mb-8">
+                    国政に関するご意見や国際協力に関するお問い合わせは、下記までご連絡ください。
+                </p>
+                <div class="max-w-md mx-auto p-8 bg-white rounded-xl shadow-xl">
+                    <p class="text-left text-primary font-bold">【外交・公式連絡先】</p>
+                    <p class="text-left text-gray-700 mt-2">王室事務局: royal.chancery@aethelgard.gov</p>
+                    <p class="text-left text-gray-700">電話番号: +81 00-1234-5678</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- フッター -->
+    <footer class="bg-primary text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="flex justify-center space-x-6 mb-6">
+                <!-- ソーシャルメディアアイコン (プレースホルダー) -->
+                <a href="#" class="text-secondary hover:text-white transition duration-150">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.991 3.656 9.126 8.432 9.873.517.095.708-.225.708-.492 0-.243-.01-.99-.01-1.844-3.564.777-4.305-1.711-4.305-1.711-.582-1.48-1.418-1.874-1.418-1.874-1.162-.79.088-.774.088-.774 1.289.092 1.966 1.321 1.966 1.321 1.144 1.964 3.016 1.393 3.743 1.062.116-.826.449-1.393.819-1.713-2.857-.323-5.85-1.428-5.85-6.347 0-1.4.502-2.55 1.32-3.447-.132-.324-.574-1.624.124-3.395 0 0 1.076-.345 3.52 1.305 1.026-.285 2.118-.429 3.204-.434 1.086.005 2.177.149 3.204.434 2.444-1.65 3.52-1.305 3.52-1.305.698 1.771.256 3.071.124 3.395.82.897 1.32 2.047 1.32 3.447 0 4.931-3.001 6.019-5.87 6.335.464.399.881 1.142.881 2.316 0 1.67-.015 3.021-.015 3.424 0 .269.191.594.713.497C18.347 21.126 22 16.991 22 12c0-5.523-4.477-10-10-10z"/></svg>
+                </a>
+                <a href="#" class="text-secondary hover:text-white transition duration-150">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22.254 6.304a8.887 8.887 0 01-2.536.692 4.438 4.438 0 001.954-2.433 8.895 8.895 0 01-2.815 1.077 4.423 4.423 0 00-7.534 4.045 12.551 12.551 0 01-9.13-4.636 4.423 4.423 0 001.369 5.892 4.417 4.417 0 01-2.001-.555v.056a4.426 4.426 0 003.546 4.341 4.438 4.438 0 01-1.99.076 4.427 4.427 0 004.124 3.06 8.894 8.894 0 01-5.467 1.892c-.356 0-.709-.021-1.057-.061A12.518 12.518 0 0012 21c7.26 0 11.233-6.002 11.233-11.232 0-.172-.004-.343-.012-.514A8.09 8.09 0 0022.254 6.304z"/></svg>
+                </a>
+            </div>
+            
+            <p class="text-sm">
+                &copy; 2025 エーテルガード大公国 王室事務局
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // モバイルメニューのトグル機能
+        document.addEventListener('DOMContentLoaded', () => {
+            const button = document.getElementById('mobile-menu-button');
+            const menu = document.getElementById('mobile-menu');
+
+            button.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+            });
+            
+            // メニューリンクがクリックされたらメニューを閉じる
+            menu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    menu.classList.add('hidden');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
